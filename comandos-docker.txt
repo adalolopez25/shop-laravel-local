@@ -1,0 +1,84 @@
+======================================================================
+GUÍA DE COMANDOS: LARAVEL + DOCKER + PEST (ENTORNO LOCAL)
+======================================================================
+
+--- 1. GESTIÓN DE CONTENEDORES (DOCKER) ---
+
+# Levantar todo el proyecto (Modo Full: App + Node)
+sudo docker compose up -d
+
+# Levantar SOLO Laravel (Modo Ahorro de RAM)
+sudo docker compose up -d app
+
+# Detener todos los servicios y liberar RAM
+sudo docker compose down
+
+# Detener servicios y borrar volúmenes/redes huérfanas (Limpieza profunda)
+sudo docker compose down --remove-orphans
+
+# Ver logs en tiempo real para detectar errores (500, 404, etc.)
+sudo docker compose logs -f app
+
+
+--- 2. BASE DE DATOS Y MIGRACIONES ---
+
+# Crear el archivo de base de datos si no existe (Desde WSL)
+touch database/database.sqlite
+
+# Ejecutar migraciones simples
+sudo docker compose exec app php artisan migrate
+
+# Limpiar base de datos, recrear tablas y cargar el AdminSeeder
+sudo docker compose exec app php artisan migrate:fresh --seed
+
+# Corregir errores de "Duplicate Entry" actualizando la contraseña del Admin
+sudo docker compose exec app php artisan db:seed --class=AdminSeeder
+
+
+--- 3. PERMISOS Y STORAGE (SOLUCIÓN ERR_EMPTY_RESPONSE / CHMOD) ---
+
+# Crear el enlace simbólico para ver imágenes/fotos en el navegador
+sudo docker compose exec app php artisan storage:link
+
+# Corregir permisos de carpetas para que Docker pueda escribir (Linux)
+sudo docker compose exec app chown -R www-data:www-data storage bootstrap/cache
+sudo docker compose exec app chmod -R 775 storage bootstrap/cache
+
+# Limpiar caché de configuración y vistas (Crucial después de editar el .env)
+sudo docker compose exec app php artisan config:clear
+sudo docker compose exec app php artisan view:clear
+sudo docker compose exec app php artisan cache:clear
+
+
+--- 4. FRONTEND Y ASSETS (NODE / VITE) ---
+
+# Instalar dependencias de Node.js
+sudo docker compose run --rm node npm install
+
+# Compilar assets para producción (Haz esto antes de apagar el contenedor Node)
+sudo docker compose run --rm node npm run build
+
+# Ejecutar servidor de desarrollo de Vite (Solo si tienes RAM de sobra)
+sudo docker compose up -d node
+
+
+--- 5. PRUEBAS UNITARIAS Y CALIDAD (PEST) ---
+
+# Ejecutar todos los tests de Pest
+sudo docker compose exec app ./vendor/bin/pest
+
+# Ejecutar tests con el comando nativo de Laravel
+sudo docker compose exec app php artisan test
+
+# Actualizar el mapa de clases de Composer (Si un Seeder o Test no aparece)
+sudo docker compose exec app composer dump-autoload
+
+
+--- 6. COMANDOS DE EMERGENCIA (PARA LA ENTREGA) ---
+
+# Si el puerto 8000 falla, forzar el arranque interno:
+sudo docker compose exec app php artisan serve --host=0.0.0.0 --port=8080
+
+# Forzar optimización de carga de archivos (Mejora la velocidad en Docker)
+sudo docker compose exec app php artisan optimize
+======================================================================

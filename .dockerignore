@@ -1,0 +1,39 @@
+# Archivos generados y de desarrollo
+/node_modules
+/vendor
+/public/build
+/public/hot
+/storage/*.key
+/storage/pail
+/.phpunit.cache
+/.phpactor.json
+/phpunit.result.cache
+*.log
+*.sqlite
+*.db
+
+# Archivos de entorno (pero DEBEMOS incluir .env.example)
+#/.env
+/.env.backup
+/.env.production
+
+# Archivos de IDE
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de Homestead
+Homestead.json
+Homestead.yaml
+auth.json
+
+# IMPORTANTE: NO excluir estos archivos:
+# !/.env.example  # Necesario para crear .env
+# !/storage/app/public/.gitkeep  # Necesario para la estructura
+# !/database/migrations  # Necesario para migraciones
