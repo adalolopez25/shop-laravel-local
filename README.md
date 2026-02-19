@@ -1,10 +1,10 @@
-# Laravel Jetstream - My Store 🛍️
+# Laravel Jetstream - My Store 
 
 Estado del proyecto: **OPTIMIZADO PARA DESARROLLO LOCAL**
 
 ---
 
-## 🚀 INICIO RÁPIDO
+## INICIO RÁPIDO
 
 ```bash
 # 1. Iniciar Docker
@@ -15,13 +15,13 @@ Estado del proyecto: **OPTIMIZADO PARA DESARROLLO LOCAL**
 
 ---
 
-## 📊 QUÉ SE HIZO
+##  QUÉ SE HIZO
 
-### ✅ Seguridad
+###  Seguridad
 - Protección de rutas administrativas
 - Ruta `/run-migrations` requiere autenticación
 
-### ✅ Rendimiento (6x más rápido)
+###  Rendimiento (6x más rápido)
 - Cache mejorado (database → file, 20x más rápido)
 - Eager loading en queries
 - URLs cacheadas en memoria
@@ -29,20 +29,20 @@ Estado del proyecto: **OPTIMIZADO PARA DESARROLLO LOCAL**
 - Lazy loading en imágenes
 - Thumbnails automáticos
 
-### ✅ Docker Optimizado
+###  Docker Optimizado
 - Límttes de CPU y memoria
 - Auto-reinicio
 - Networks configuradas
 - Build y node separados
 
-### ✅ Testing
+###  Testing
 - 22 tests listos para ejecutar
 - PHPUnit configurado
 - Comandos en TEST_RESULTS.txt
 
 ---
 
-## 📁 DOCUMENTOS (SOLO 3)
+##  DOCUMENTOS (SOLO 3)
 
 1. **README.md** (Este archivo) - Información general
 2. **DOCKER_GUIDE.md** - Comandos y troubleshooting de Docker
@@ -72,7 +72,7 @@ Ver **DOCKER_GUIDE.md** para más comandos.
 
 ---
 
-## 🧪 TESTS
+##  TESTS
 
 ```bash
 # Ejecutar todos
@@ -95,7 +95,7 @@ Ver **TEST_RESULTS.txt** para detalles.
 
 ---
 
-## ⚙️ TECNOLOGÍA
+##  TECNOLOGÍA
 
 - PHP 8.4 + Apache
 - Laravel 12
@@ -105,7 +105,7 @@ Ver **TEST_RESULTS.txt** para detalles.
 
 ---
 
-## 📋 CAMBIOS PRINCIPALES
+##  CAMBIOS PRINCIPALES
 
 ### Archivos modificados:
 - `routes/web.php` - Protección y caching
@@ -142,7 +142,7 @@ kill -9 <PID>
 
 ---
 
-## 📞 ESTRUCTURA
+##  ESTRUCTURA
 
 ```
 .
@@ -163,7 +163,7 @@ kill -9 <PID>
 
 ---
 
-## ✨ PRÓXIMAS OPTIMIZACIONES (Opcional)
+##  PRÓXIMAS OPTIMIZACIONES
 
 - Redis para cache en lugar de files
 - CDN para imágenes
